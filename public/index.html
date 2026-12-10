@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>ClipNest — Video Downloader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="ClipNest home"><span class="brand-mark">▶</span><span>clipnest</span></a>
+    <span class="top-note">Simple video downloads</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> VIDEO DOWNLOADER</div>
+      <h1>Your videos.<br><span>Ready when you are.</span></h1>
+      <p class="hero-copy">Search YouTube or paste a video link to explore available download formats.</p>
+
+      <form id="searchForm" class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="text" placeholder="Search videos or paste a YouTube URL..." autocomplete="off" required>
+        <button id="searchButton" type="submit">Search <span>→</span></button>
+      </form>
+      <p class="microcopy">Choose a video, select a format, and download.</p>
+    </section>
+
+    <section id="status" class="status hidden" role="status"></section>
+
+    <section id="resultsSection" class="section hidden">
+      <div class="section-heading">
+        <div><p class="eyebrow">DISCOVER</p><h2 id="resultsTitle">Search results</h2></div>
+        <span id="resultCount" class="count"></span>
+      </div>
+      <div id="resultsGrid" class="video-grid"></div>
+    </section>
+
+    <section id="playerSection" class="player-layout hidden">
+      <div class="main-column">
+        <div class="preview-card">
+          <div class="preview-image-wrap"><img id="videoThumbnail" alt="Video thumbnail"></div>
+          <div class="preview-info">
+            <div class="video-kicker">SELECTED VIDEO</div>
+            <h2 id="videoTitle"></h2>
+            <div id="videoMeta" class="video-meta"></div>
+          </div>
+        </div>
+
+        <div class="download-card">
+          <div class="section-heading compact">
+            <div><p class="eyebrow">DOWNLOAD OPTIONS</p><h2>Choose your format</h2></div>
+            <span class="format-count" id="formatCount"></span>
+          </div>
+          <label class="field-label" for="qualitySelect">Available quality</label>
+          <select id="qualitySelect" class="quality-select"></select>
+          <p id="formatNote" class="format-note"></p>
+          <button id="downloadButton" class="download-button" type="button">↓ <span>Download selected format</span></button>
+          <p class="legal-note">Only download content you own or have permission to save. Respect copyright and YouTube's terms.</p>
+        </div>
+      </div>
+
+      <aside class="related-card">
+        <div class="section-heading compact">
+          <div><p class="eyebrow">KEEP EXPLORING</p><h2>Related videos</h2></div>
+        </div>
+        <div id="relatedList" class="related-list"><div class="skeleton-line"></div><div class="skeleton-line"></div></div>
+      </aside>
+    </section>
+
+    <section class="bottom-note">
+      <div class="note-icon">i</div>
+      <p><strong>Made for straightforward downloads.</strong><br>This app streams selected formats through your local Node.js server. Some videos or formats may be unavailable due to YouTube restrictions.</p>
+    </section>
+  </main>
+
+  <footer><span>© <span id="year"></span> ClipNest</span><span>Built with HTML, CSS & Node.js</span></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
